@@ -2,6 +2,8 @@
 
 Use the relevant sections when designing a feature or repairing an architecture problem. The 14 decisions are review lenses, not 14 mandatory layers or a demand to restructure every project.
 
+For an explicit request to untangle coupled code, use the [codebase-untangling workflow](codebase-untangling.md) to trace the operation's owners, identify the affected boundary, and verify a scoped repair against its original behavior.
+
 ## Apply this guide
 
 - Inspect the actual import, request, state, or data flow before diagnosing a failure. A large file, a single application, or a flat directory alone does not prove a boundary problem.

@@ -28,6 +28,12 @@ For focused workflows, read the [frontend architecture guide](https://get-vaastu
 
 Vaastu is plain Markdown. Any agent that can read files can inspect [SKILL.md](skills/vaastu/SKILL.md) and follow its links to the relevant references, examples, and templates. Automatic discovery depends on the agent; provide the files directly when a native skill integration is unavailable. Agent behavior and production correctness still require review and verification.
 
+## Untangle an existing codebase
+
+Use the optional [codebase-untangling workflow](skills/vaastu/references/codebase-untangling.md) when a feature has unclear ownership or broken boundaries. Trace its input, feature behavior, state, trusted access, persistence, and consumers. Identify the misplaced responsibility, choose the smallest repair, and verify the original workflow. The guide applies Vaastu's architecture principles with an expense-edit example.
+
+Ask your agent: "Use Vaastu to review and untangle [workflow]. Report file evidence and a repair plan first; do not change files yet." Implementation follows your authorization and stops at the agreed acceptance criteria. Ordinary feature work does not trigger a whole-codebase cleanup. Read the [website guide](https://get-vaastu.vercel.app/guides/review-existing-architecture#untangle-coupled-code) for an example.
+
 ## ⚡ Quick Start
 
 Install from your project with the shared [Skills CLI](https://github.com/vercel-labs/skills), the same installer used by Vercel’s agent skills. The current Skills CLI requires Node.js 22.20 or later.

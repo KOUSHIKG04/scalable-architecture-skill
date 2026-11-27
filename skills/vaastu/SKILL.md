@@ -1,7 +1,7 @@
 ---
 name: vaastu
 license: MIT
-description: Plan, review, or restructure software architecture from product requirements. Use for frontend, backend, and full-stack design, feature boundaries, state ownership, API contracts, data access, shared code, and dependency rules. Adapt to the existing stack and keep layers proportional to the project.
+description: Plan, review, or restructure software architecture from product requirements, including untangling coupled code. Use for frontend, backend, and full-stack design, feature boundaries, state ownership, API contracts, data access, shared code, and dependency rules. Adapt to the existing stack and keep layers proportional to the project.
 ---
 
 # Vaastu Skill
@@ -38,6 +38,7 @@ Paths below are relative to this skill folder.
 - [Create-order walkthrough](examples/create-order.md): trace form-to-persistence behavior, failure recovery, acceptance evidence, and growth from one app to multiple clients.
 - [Detailed architecture playbook](references/architecture-playbook.md): consult the relevant sections for application/backend/data design, guardrails, review checklists, and construction guidance. Its full proposal outline applies to substantial new-system work; scale it to the user's task.
 - [Dependency rules](references/dependency-rules.md): define allowed imports and choose enforcement mechanisms.
+- [Codebase untangling](references/codebase-untangling.md): when asked to untangle a workflow, trace its feature, state, trust, and persistence owners, then repair the affected boundary with behavior checks. This workflow does not expand ordinary feature work into a repository-wide refactor.
 - [Architecture failure prevention and remediation](references/architecture-failure-remediation.md): for an affected architecture decision, use its Detect / Prevent / Fix / Verify guidance during design or authorized repair. Select relevant decisions; this is not an automatic audit or a requirement to redesign all 14 areas.
 - [Feature delivery and evolution](references/feature-delivery.md): define per-feature completion, review architectural impact and revisit significant decisions during incremental work.
 - [Security and data lifecycle](references/security-checklist.md): turn affected trust boundaries, permissions and sensitive-data risks into verifiable acceptance cases.
