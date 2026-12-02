@@ -14,15 +14,15 @@ Apply the framework to the project's existing language, frontend framework, serv
 [![CI Status](https://img.shields.io/github/actions/workflow/status/KOUSHIKG04/scalable-architecture-skill/architecture.yml?branch=main&label=CI&style=flat-square)](https://github.com/KOUSHIKG04/scalable-architecture-skill/actions)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/KOUSHIKG04/scalable-architecture-skill/pulls)
 
-[Website and guides](https://get-vaastu.vercel.app/) • [Quick Start](#-quick-start) • [Core Idea](#-core-idea) • [What It Optimizes For](#-what-this-skill-optimizes-for) • [When to Use](#-when-to-use-it) • [Agent Usage](#-agent-usage) • [Dependency Model](#-important-dependency-model) • [Scaling Philosophy](#-scaling-philosophy)
+[Website and guides](https://vaastuskill.vercel.app/) • [Quick Start](#-quick-start) • [Core Idea](#-core-idea) • [What It Optimizes For](#-what-this-skill-optimizes-for) • [When to Use](#-when-to-use-it) • [Agent Usage](#-agent-usage) • [Dependency Model](#-important-dependency-model) • [Scaling Philosophy](#-scaling-philosophy)
 
 </div>
 
 ---
 
-Visit the [Vaastu website](https://get-vaastu.vercel.app/) for installation, the architecture protocol, and practical guides. Start with [installing the skill](https://get-vaastu.vercel.app/guides/install-architecture-skill) or [planning frontend and backend architecture](https://get-vaastu.vercel.app/guides/frontend-backend-architecture).
+Visit the [Vaastu website](https://vaastuskill.vercel.app/) for installation, the architecture protocol, and practical guides. Start with [installing the skill](https://vaastuskill.vercel.app/guides/install-architecture-skill) or [planning frontend and backend architecture](https://vaastuskill.vercel.app/guides/frontend-backend-architecture).
 
-For focused workflows, read the [frontend architecture guide](https://get-vaastu.vercel.app/guides/frontend-architecture) or [backend architecture guide](https://get-vaastu.vercel.app/guides/backend-architecture). Both apply the same framework to the existing stack.
+For focused workflows, read the [frontend architecture guide](https://vaastuskill.vercel.app/guides/frontend-architecture) or [backend architecture guide](https://vaastuskill.vercel.app/guides/backend-architecture). Both apply the same framework to the existing stack.
 
 ## Read Vaastu with an AI agent
 
@@ -40,7 +40,7 @@ Vaastu first identifies what you asked for: design, a feature, untangling one wo
 
 The target structure comes from the project's signals, not a template: a three-file app stays flat, a multi-section site gets feature folders, and only real multi-app needs get a workspace ([structure selection](skills/vaastu/references/structure-selection.md)). Every untangling ends with an [untangling report](skills/vaastu/templates/UNTANGLING_REPORT.md) showing the before/after tree and which checks passed, failed or were not run. If folders did not change, the report says so.
 
-Ask your agent: "Use Vaastu to untangle this codebase, both code coupling and file organization. Show me the target tree and move table first; do not change files yet." Implementation follows your authorization. Ordinary feature work does not trigger a whole-codebase cleanup. Read the [website guide](https://get-vaastu.vercel.app/guides/review-existing-architecture#untangle-coupled-code) for an example.
+Ask your agent: "Use Vaastu to untangle this codebase, both code coupling and file organization. Show me the target tree and move table first; do not change files yet." Implementation follows your authorization. Ordinary feature work does not trigger a whole-codebase cleanup. Read the [website guide](https://vaastuskill.vercel.app/guides/review-existing-architecture#untangle-coupled-code) for an example.
 
 ### Enforce the boundaries
 
