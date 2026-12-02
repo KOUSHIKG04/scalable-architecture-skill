@@ -3,7 +3,7 @@ name: vaastu
 license: MIT
 description: Plan, review, or restructure software architecture from product requirements, including untangling coupled code and reorganizing files and folders by ownership. Use for frontend, backend, and full-stack design, feature boundaries, folder structure, state ownership, API contracts, data access, shared code, styling ownership, and dependency rules. Adapt to the existing stack and keep layers proportional to the project.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Vaastu Skill

@@ -1,6 +1,6 @@
 {
   "name": "vaastu",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A vendor-neutral architecture decision framework for AI coding agents.",
   "type": "module",
   "files": [
