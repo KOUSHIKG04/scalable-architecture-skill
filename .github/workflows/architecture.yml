@@ -15,8 +15,5 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate skill resources
+      - name: Validate skill resources, boundary checker and eval baselines
         run: npm test
-
-      - name: Check architecture boundaries
-        run: node skills/vaastu/scripts/check-architecture.mjs

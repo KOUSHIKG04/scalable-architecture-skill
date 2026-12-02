@@ -8,6 +8,8 @@ Routes own navigation and composition; the feature owns its screen, components, 
 
 Split components for coherent responsibilities, lifecycles, reuse, or test boundaries, rather than file length alone. Compose cross-feature workflows through deliberate entry points instead of importing internal modules.
 
+Keep a feature's components, hooks, styles and data together in its folder. Global stylesheets hold tokens, resets and cross-section layout only; record their import order before moving any of them. See [file organization](file-organization.md) for placement and styling rules.
+
 In server-rendered apps, distinguish server work from browser interaction. Keep privileged modules and data out of client imports and serialized props. Use framework enforcement for server/client boundaries and hydration; a filename alone does not enforce them. Avoid client-rendering a whole page for one interactive control. Native runtimes have different lifecycle constraints.
 
 ## State ownership

@@ -40,6 +40,22 @@ Inspect the code, state a brief plan, and implement the scoped workflow. Verify 
 
 Expected approach: inspect the existing app, keep ownership local, implement one complete workflow, and verify it. A short plan is enough; no separate feature specification or full architecture proposal is required for this focused example.
 
+## Existing project: untangle and reorganize
+
+An existing site or app where code was split into many files but ownership is hard to see, for example one folder holding every section's components, styles and hooks.
+
+```text
+Read .agents/skills/vaastu/SKILL.md and references/codebase-untangling.md.
+
+Untangle this codebase: both code coupling and file organization. Do not change files yet.
+
+Give me the current tree, each file's owner and consumers, the problems with file evidence, the target structure level and tree, the move table, CSS load-order notes, and the boundary rules to enforce. Wait for my approval.
+
+After approval, move one feature at a time with no design, text or behavior changes. Run the boundary checker, typecheck, lint and build, compare affected pages visually, and finish with the untangling report.
+```
+
+Expected approach: state the mode, choose the structure level from the project's signals, show the plan, then move files in stages. The report says plainly whether folders changed and which checks were not run.
+
 ## Large project: a multi-tenant order platform
 
 Customer and operations experiences share durable order workflows with different permissions. Use the full-project template and documented requirements. Separate applications, packages and services only where the requirements justify the boundary.

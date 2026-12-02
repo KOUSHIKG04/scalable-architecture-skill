@@ -30,9 +30,27 @@ Vaastu is plain Markdown. Any agent that can read files can inspect [SKILL.md](s
 
 ## Untangle an existing codebase
 
-Use the optional [codebase-untangling workflow](skills/vaastu/references/codebase-untangling.md) when a feature has unclear ownership or broken boundaries. Trace its input, feature behavior, state, trusted access, persistence, and consumers. Identify the misplaced responsibility, choose the smallest repair, and verify the original workflow. The guide applies Vaastu's architecture principles with an expense-edit example.
+Vaastu first identifies what you asked for: design, a feature, untangling one workflow, untangling the whole codebase, reorganizing files, or a review. It states that mode before working.
 
-Ask your agent: "Use Vaastu to review and untangle [workflow]. Report file evidence and a repair plan first; do not change files yet." Implementation follows your authorization and stops at the agreed acceptance criteria. Ordinary feature work does not trigger a whole-codebase cleanup. Read the [website guide](https://get-vaastu.vercel.app/guides/review-existing-architecture#untangle-coupled-code) for an example.
+| You ask | Vaastu does |
+| --- | --- |
+| "Untangle [workflow]" | Traces that workflow's input, feature behavior, state, trusted access, persistence and consumers, then repairs the broken boundary ([workflow path](skills/vaastu/references/codebase-untangling.md#workflow-path)) |
+| "Untangle the codebase" | Inventories every file and import, finds code coupling **and** file-placement problems, proposes a target tree and move table, then repairs in approved stages ([whole-codebase path](skills/vaastu/references/codebase-untangling.md#whole-codebase-path)) |
+| "Fix the folder structure" | Moves files to their owning feature without changing behavior, keeping CSS load order intact ([file organization](skills/vaastu/references/file-organization.md)) |
+
+The target structure comes from the project's signals, not a template: a three-file app stays flat, a multi-section site gets feature folders, and only real multi-app needs get a workspace ([structure selection](skills/vaastu/references/structure-selection.md)). Every untangling ends with an [untangling report](skills/vaastu/templates/UNTANGLING_REPORT.md) showing the before/after tree and which checks passed, failed or were not run. If folders did not change, the report says so.
+
+Ask your agent: "Use Vaastu to untangle this codebase, both code coupling and file organization. Show me the target tree and move table first; do not change files yet." Implementation follows your authorization. Ordinary feature work does not trigger a whole-codebase cleanup. Read the [website guide](https://get-vaastu.vercel.app/guides/review-existing-architecture#untangle-coupled-code) for an example.
+
+### Enforce the boundaries
+
+The bundled [boundary checker](skills/vaastu/scripts/check-architecture.mjs) has no dependencies. Run it from your project:
+
+```bash
+node .agents/skills/vaastu/scripts/check-architecture.mjs
+```
+
+It auto-detects `apps/`, `packages/`, `features/`, route folders and shared folders, resolves `tsconfig`/`jsconfig` path aliases, checks stylesheet `@import`, finds runtime cycles, and accepts project rules in `vaastu.boundaries.json` (see [dependency rules](skills/vaastu/references/dependency-rules.md#enforcement)). It prints how many files and rules it checked. Exit `2` means nothing was enforced, so a pass never hides missing coverage. It checks imports only; typecheck, build, behavior and visual checks are still needed.
 
 ## ⚡ Quick Start
 
@@ -271,14 +289,15 @@ For the 14 architecture decisions, the [failure prevention and remediation guide
 repository/
 ├── skills/
 │   └── vaastu/
-│       ├── SKILL.md                 # Name, description, concise workflow
+│       ├── SKILL.md                 # Name, version, request modes, concise workflow
 │       ├── references/              # Detailed guidance loaded as needed
-│       ├── templates/               # Requirements and proposal templates
+│       ├── templates/               # Requirements, proposal and untangling-report templates
 │       ├── examples/                # Illustrative architectures
 │       ├── scripts/
-│       │   └── check-architecture.mjs # Adaptable boundary-check starter
+│       │   └── check-architecture.mjs # Resolver-aware boundary and cycle checker
 │       └── LICENSE.txt
 ├── tests/                          # Maintainer checks, never installed
+├── evals/                          # Agent evaluation scenarios, never installed
 ├── .github/workflows/              # Maintainer CI, never installed
 ├── assets/                         # Branding and portable README diagrams
 ├── tools/generate-readme-diagrams.mjs # Regenerate README SVGs

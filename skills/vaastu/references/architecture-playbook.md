@@ -88,7 +88,11 @@ src/
 when those directories become unrelated collections of feature-specific
 code.
 
-Feature-local code stays with the feature.
+Feature-local code stays with the feature, including its stylesheets,
+data and tests. Do not split one feature across parallel file-type
+trees such as `css/` and `tsx/`. Use the
+[structure selection guide](structure-selection.md) to choose the level
+and the [file organization guide](file-organization.md) to move files.
 
 ### 2.4 Thin route adapters
 

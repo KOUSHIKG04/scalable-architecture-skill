@@ -1,0 +1,2 @@
+:root { --ink: #111; --paper: #fff; }
+body { margin: 0; color: var(--ink); background: var(--paper); }

@@ -1,0 +1,3 @@
+/* Overrides two sections at once; must load after their stylesheets. */
+.site .hero { min-height: 100svh; }
+.site .faq { padding-block: 4rem; }

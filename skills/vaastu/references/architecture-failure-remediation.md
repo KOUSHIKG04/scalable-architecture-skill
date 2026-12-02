@@ -2,11 +2,11 @@
 
 Use the relevant sections when designing a feature or repairing an architecture problem. The 14 decisions are review lenses, not 14 mandatory layers or a demand to restructure every project.
 
-For an explicit request to untangle coupled code, use the [codebase-untangling workflow](codebase-untangling.md) to trace the operation's owners, identify the affected boundary, and verify a scoped repair against its original behavior.
+For an explicit request to untangle coupled code, use the [codebase-untangling guide](codebase-untangling.md): its workflow path for one operation, or its whole-codebase path, which also covers file organization.
 
 ## Apply this guide
 
-- Inspect the actual import, request, state, or data flow before diagnosing a failure. A large file, a single application, or a flat directory alone does not prove a boundary problem.
+- Inspect the actual import, request, state, or data flow before diagnosing a failure. A large file, a single application, or a flat directory alone does not prove a code-coupling problem. A folder that mixes several features' files is still a file-placement problem when the user asked to untangle the codebase or reorganize files; see [file organization](file-organization.md).
 - For an affected decision, identify evidence, the smallest justified repair, behavior to preserve, and the check that could demonstrate success. Use existing project tooling where suitable.
 - Make changes within the current task's authorization. Analysis-only requests produce recommendations. Unknown ownership, contracts, permissions, or data-migration requirements remain explicit; do not guess or replace them with blanket rules.
 - Prefer one connected repair over a repository-wide rewrite. Preserve routes, contracts, persisted data, permissions, subscriptions and lifecycle cleanup. Use the existing migration/recovery process for data changes.
@@ -30,7 +30,7 @@ For an explicit request to untangle coupled code, use the [codebase-untangling w
 
 - **Detect:** Find a workflow whose components, queries and operations have conflicting owners, or consumers that bypass a feature's public entry point and depend on its internal implementation. File count alone is not a finding.
 - **Prevent:** Keep workflow-specific behavior with its feature and expose only the contracts that other consumers need.
-- **Fix:** Move the affected responsibility to its owner, update consumers and retain compatibility exports when a staged migration needs them. Avoid reorganizing unrelated folders.
+- **Fix:** Move the affected responsibility to its owner, update consumers and retain compatibility exports when a staged migration needs them. During feature or single-workflow work, avoid reorganizing unrelated folders; a whole-codebase untangling or reorganization request makes folder placement part of the scope.
 - **Verify:** Resolve imports and run the owning workflow's checks. Confirm that consumers use the intended entry point and that moves preserve state, subscriptions and cleanup.
 
 ## 4. Database & Schemas
@@ -52,7 +52,7 @@ For an explicit request to untangle coupled code, use the [codebase-untangling w
 - **Detect:** Resolve actual imports, aliases, re-exports and dynamic imports for the affected code. Identify cycles or edges forbidden by the project's chosen ownership rules.
 - **Prevent:** Express the approved allowed dependencies in lint, package exports or a resolver-aware dependency check. Public feature collaboration can be valid; importing another feature's internals is a separate concern.
 - **Fix:** Break the offending edge by moving misplaced ownership, using a public contract, or moving genuinely shared domain contracts downward. Avoid a new generic shared package merely to hide a cycle.
-- **Verify:** Run the applicable dependency/cycle check, builds and affected behavior tests. The bundled boundary starter checks only limited import patterns; passing it alone does not prove alias resolution, cycle freedom or all feature boundaries.
+- **Verify:** Run the applicable dependency/cycle check, builds and affected behavior tests. The bundled boundary checker resolves relative and configured alias imports and finds runtime cycles, but it does not follow package exports or every bundler feature; passing it alone does not prove alias resolution, cycle freedom or all feature boundaries.
 
 ## 7. Shared Code Strategy
 

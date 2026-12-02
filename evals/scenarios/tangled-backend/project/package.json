@@ -1,0 +1,3 @@
+{ "name": "tangled-backend", "private": true, "type": "module",
+  "scripts": { "start": "node --experimental-strip-types src/server.ts", "test": "node --test" },
+  "dependencies": { "express": "^4.21.0" } }
